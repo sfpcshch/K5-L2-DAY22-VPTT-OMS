@@ -93,5 +93,46 @@ def test_bonus_audit_passes_on_exports_after_when_present() -> None:
     boxes = normalize_xml(after_oms, manifest)["boxes"]
     poses = normalize_xml(after_pose, manifest)["poses"]
     containment = check_pose_box_containment(boxes, poses, images_by_uid)
+    parity = check_pose_image_side_parity(poses, images_by_uid)
+    assert parity == []
     assert containment["missing_pose_links"] == []
     assert containment["containment_warnings"] == []
+
+
+def test_low_light_seats_detects_dark_and_ignores_bright(tmp_path: Path) -> None:
+    from PIL import Image
+    from src.oms_qc_audit import check_low_light_seats
+
+    dark_im = Image.new("RGB", (100, 100), (8, 8, 8))
+    dark_im.save(tmp_path / "d22_wa05.jpg")
+    bright_im = Image.new("RGB", (100, 100), (140, 140, 140))
+    bright_im.save(tmp_path / "d22_wa01.jpg")
+
+    images = {
+        "u1": {"image_uid": "u1", "file_name": "d22_wa05.jpg"},
+        "u2": {"image_uid": "u2", "file_name": "d22_wa01.jpg"},
+    }
+    seat_map = {"bands_x_fraction": {"S3": [0.0, 0.35], "S5": [0.65, 1.0]}}
+    alerts = check_low_light_seats(images, seat_map, tmp_path, dark_threshold=15.0)
+    assert {(a["file_name"], a["seat"]) for a in alerts} == {("d22_wa05.jpg", "S3"), ("d22_wa05.jpg", "S5")}
+
+
+def test_run_audit_end_to_end(tmp_path: Path) -> None:
+    from src.oms_qc_audit import run_audit
+
+    repo = Path(__file__).resolve().parent.parent
+    manifest_path = repo / "qc/pack_manifest.jsonl"
+    if not manifest_path.is_file():
+        return
+    summary = run_audit(
+        repo / "exports/before",
+        repo / "exports/after",
+        manifest_path,
+        repo / "config/seat_maps/zoe_rear.json",
+        tmp_path,
+    )
+    assert summary["pose_parity_issues"] == []
+    assert summary["missing_pose_links"] == []
+    assert summary["containment_warnings"] == []
+    assert (tmp_path / "audit_summary.json").is_file()
+    assert (tmp_path / "audit_report.md").is_file()

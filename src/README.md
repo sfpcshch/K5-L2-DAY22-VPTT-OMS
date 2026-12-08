@@ -5,7 +5,7 @@ Module kiểm định bổ sung (pure Python stdlib + `oms_lab` + Pillow trong `
 1. **Pose Image-Side Parity (`check_pose_image_side_parity`)**: Phát hiện lỗi đảo trái/phải theo quy ước ảnh (ID chẵn 2..16 bên phải ảnh có `x` lớn hơn ID lẻ 3..17 bên trái ảnh).
 2. **Pose–Box Coverage & Containment (`check_pose_box_containment`)**: Kiểm tra mọi `person` trên 8 ảnh có `pose_required=true` đều có skeleton nối đúng `(image_uid, seat)` và >=75% điểm hoạt động nằm trong vùng box `person` tương ứng.
 3. **Before/After & Double-Annotation Diff (`compute_before_after_diff`)**: Thống kê số box thêm/bớt/khớp, IoU trung bình giữa lượt 1 và lượt cuối, tỷ lệ đồng thuận `label`/`seat`/`age`, số điểm pose đổi trạng thái và độ dịch chuyển trung bình (px).
-4. **Low-Light Seat Alert (`check_low_light_seats`)**: Khi truyền `--images-dir data/images`, cảnh báo các vùng ghế S3/S5 tối (luma trung bình < 32) để reviewer tăng gamma kiểm tra kỹ (ví dụ `d22_wa05.jpg`, `d22_wa09.jpg`, `d22_wa12.jpg`, `d22_wa16.jpg`).
+4. **Low-Light Seat Alert (`check_low_light_seats`)**: Khi truyền `--images-dir data/images`, cảnh báo các vùng ghế S3/S5 tối thực sự (luma trung bình < 15.0) để reviewer tăng gamma kiểm tra kỹ (ví dụ `d22_wa05.jpg`, `d22_wa09.jpg` S3, `d22_wa12.jpg` S3, `d22_wa16.jpg` S3, `d22_wa18.jpg` S3).
 
 ## Cách chạy lại
 

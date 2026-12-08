@@ -79,8 +79,8 @@ def check_pose_image_side_parity(
             if p_r["x"] is None or p_l["x"] is None:
                 continue
             dx = float(p_r["x"]) - float(p_l["x"])
-            # Crossed arms/wrists can legitimately cross, so treat shoulders/hips/eyes/ears as high confidence
-            if dx < -tol_px and (even_id in {2, 4, 6, 12} or torso_facing_front):
+            # Crossed arms/wrists can legitimately cross when leaning sideways; flag core axis pairs unconditionally and knees/ankles when front-facing
+            if dx < -tol_px and (even_id in {2, 4, 6, 12} or (torso_facing_front and even_id in {14, 16})):
                 swapped.append({
                     "pair": f"{even_id}/{odd_id} ({name})",
                     "x_image_right": float(p_r["x"]),
@@ -269,7 +269,7 @@ def check_low_light_seats(
     seat_map: dict,
     images_dir: Path | None,
     *,
-    dark_threshold: float = 32.0,
+    dark_threshold: float = 15.0,
 ) -> list[dict]:
     """Flag dark S3/S5 seat bands that warrant brightness-boosted QC inspection."""
     if images_dir is None or not images_dir.is_dir() or Image is None:

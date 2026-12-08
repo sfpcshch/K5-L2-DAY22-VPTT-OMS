@@ -32,7 +32,7 @@
     </box>
   </image>
   <image id="3" name="d22_wa04.jpg" width="960" height="640">
-    <box label="child_seat" source="manual" occluded="1" xtl="61.00" ytl="175.00" xbr="396.00" ybr="639.00" z_order="0">
+    <box label="child_seat" source="manual" occluded="1" xtl="26.00" ytl="172.00" xbr="396.00" ybr="639.00" z_order="0">
       <attribute name="seat">S3</attribute>
     </box>
     <box label="person" source="manual" occluded="0" xtl="6.00" ytl="258.00" xbr="334.00" ybr="616.00" z_order="0">
@@ -54,7 +54,7 @@
     </box>
   </image>
   <image id="5" name="d22_wa06.jpg" width="960" height="640">
-    <box label="child_seat" source="manual" occluded="1" xtl="22.00" ytl="165.00" xbr="398.00" ybr="639.00" z_order="0">
+    <box label="child_seat" source="manual" occluded="1" xtl="26.00" ytl="172.00" xbr="396.00" ybr="639.00" z_order="0">
       <attribute name="seat">S3</attribute>
     </box>
   </image>
