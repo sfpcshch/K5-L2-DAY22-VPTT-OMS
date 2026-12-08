@@ -1,0 +1,15 @@
+image,issue,status,reason,reviewer
+d22_wa04.jpg,R_CHILD_REVIEW_FLAG: box child 7fceb871ac636a18-b2 ở S3 chưa bật can_review=true,fixed,Xác nhận trẻ ngồi ghế child_seat S3; bật can_review=true,Nguyễn Khánh Tùng
+d22_wa05.jpg,R_SCOPE: skeleton ccd364e53932983f-p1 vùng S3 quá tối chỉ thấy rõ 4 điểm chân/gối (UNCERTAIN_SCOPE),confirmed,Đã tăng sáng kiểm tra ảnh gốc; giữ box child S3 và giữ skeleton với 4 điểm visible + 13 điểm occluded theo guideline,Nguyễn Khánh Tùng
+d22_wa08.jpg,R_CHILD_REVIEW_FLAG + đối chiếu 2 lượt: can_review=false trên trẻ S3; box S5 xtl hơi rộng (510 vs 525); vai trái ảnh ID 7 của trẻ lệch lên tóc,fixed,"Bật can_review=true cho 2e0451039b057f52-b2, siết box S5 về xtl=525 và chỉnh ID 7 về (236,340)",Nguyễn Khánh Tùng
+d22_wa09.jpg,Thiếu box child_seat trống ở S3 do vùng ảnh rất tối (mean luma 3.2),fixed,"Tăng sáng gamma xác nhận ghế trẻ quay ngược trống ở S3; bổ sung bfbfd55b1e3ce714-b1 (38,342,376,639)",Nguyễn Khánh Tùng
+d22_wa11.jpg,E_SEAT_LAYOUT: person 865da63d190cf090-b1 gán nhầm seat=S1; thiếu hoàn toàn person S5,fixed,"Đổi seat S1->S3 cho b1, cập nhật belt=not_fastened và bổ sung person S5 865da63d190cf090-b2",Nguyễn Khánh Tùng
+d22_wa12.jpg,E_SCHEMA + sai lớp: person S3 thiếu belt; hộp các-tông S5 gán nhầm là person,fixed,Điền belt=unknown cho person S3 bị cúi/tối; đổi label b2 thành item (seat=S5),Nguyễn Khánh Tùng
+d22_wa13.jpg,Thiếu box person (trẻ) trong child_seat S3; đối chiếu pose lần 2 cho cổ chân trái ảnh ID 17,fixed,"Bổ sung a227a59d85cedf62-b2 (child, belt=unknown, can_review=true); xác nhận ID 17 visible tại (152,622)",Nguyễn Khánh Tùng
+d22_wa14.jpg,R_DUP_SEAT: có 2 box person trùng nhau trên ghế S3,fixed,"Xóa box trùng nhỏ hơn (4,85,420,635), giữ box ôm sát (0,81,424,639) và đặt belt=not_fastened",Nguyễn Khánh Tùng
+d22_wa15.jpg,Sai tuổi & thiếu ghế: S5 gán age=adult (can_review=false) và thiếu child_seat S5,fixed,"Sửa b3 thành age=child, can_review=true; bổ sung child_seat S5 (551,210,825,635); đặt belt=not_fastened cho S3",Nguyễn Khánh Tùng
+d22_wa16.jpg,Sai lớp: túi xách đen ở S3 bị prelabel gán thành person,fixed,"Đổi label b1 từ person sang item (seat=S3, occluded=0)",Nguyễn Khánh Tùng
+d22_wa17.jpg,Thiếu box person (trẻ) ngồi trong child_seat S3 qua đối chiếu 2 lượt,fixed,"Bổ sung 1de5b86e08166adf-b2 (child, belt=unknown, can_review=true, 123,235,366,582)",Nguyễn Khánh Tùng
+d22_wa18.jpg,Thiếu box person (em bé quay ngược) trong child_seat tối ở S3,fixed,"Tăng sáng xác nhận bé nằm quay ngược; bổ sung a9386ad6dd959ee4-b2 (child, can_review=true)",Nguyễn Khánh Tùng
+d22_wa19.jpg,E_SCHEMA + sai lớp: balo đỏ S3 gán nhầm person; person S5 thiếu belt,fixed,Đổi label b1 từ person sang item (seat=S3); điền belt=not_fastened cho person S5 d040befb22eec86a-b2,Nguyễn Khánh Tùng
+d22_wa20.jpg,Thiếu box person (trẻ) ở S5; đối chiếu pose lần 2 cho cổ tay trái ảnh ID 11,fixed,"Bổ sung 693a2f20979fcd5f-b3 (child, can_review=true); xác nhận ID 11 visible tại (656,412)",Nguyễn Khánh Tùng
